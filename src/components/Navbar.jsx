@@ -1,82 +1,39 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { FaGithub, FaBars, FaTimes } from 'react-icons/fa';
+import './night.css';
 
-const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-];
+const links = {home:'Home', about:'About', skills:'Skills', experience:'Experience', experience2:'Projects'};
 
-function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  return (
-    <nav className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-slate-900/75 px-5 py-4 text-white backdrop-blur-md md:px-8">
-      <div className="mx-auto flex max-w-6xl items-center justify-between">
-        <a href="#home" className="text-base font-bold transition-colors hover:text-orange-500 sm:text-lg">
-          Punhakleap Oeun
-        </a>
-
-        <div className="hidden gap-6 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="group relative py-1 transition-colors hover:text-gray-300">
-              {link.label}
-              <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-orange-500 transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((current) => !current)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/15 md:hidden"
-          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={isMenuOpen}
-        >
-          <span className="sr-only">{isMenuOpen ? 'Close menu' : 'Open menu'}</span>
-          <span className="relative h-4 w-5">
-            <span
-              className={`absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ${
-                isMenuOpen ? 'translate-y-[7px] rotate-45' : ''
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-[7px] h-0.5 w-5 rounded-full bg-current transition-opacity duration-300 ${
-                isMenuOpen ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-[14px] h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ${
-                isMenuOpen ? '-translate-y-[7px] -rotate-45' : ''
-              }`}
-            />
-          </span>
-        </button>
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('home');
+  useEffect(() => {
+    function track() {
+      const current = Object.keys(links).filter(id =>
+        document.getElementById(id)?.getBoundingClientRect().top <= 125);
+      setActive(current.at(-1) || 'home');
+    }
+    track();
+    window.addEventListener('scroll', track, {passive:true});
+    return () => window.removeEventListener('scroll', track);
+  }, []);
+  return <nav className="night-nav" aria-label="Main" onKeyDown={e => {
+    if (e.key === 'Escape') setOpen(false);
+  }}>
+    <div className="wrap">
+      <a className="brand" href="#home" onClick={()=>setOpen(false)}>
+        <svg width="36" height="36" viewBox="0 0 18 18" aria-hidden="true" shapeRendering="crispEdges">
+          <path fill="#f7f6ef" d="M2 2h2v1h1v1h1v1h6V4h1V3h1V2h2v6h1v5h-2v1H3v-1H1V8h1Z"/>
+          <path fill="#090d18" d="M3 5h1v1h1v1h8V6h1V5h1v4h1v3h-2v1H4v-1H2V9h1Z"/>
+          <path fill="white" d="M5 9h2v2H5zm6 0h2v2h-2z"/>
+          <path fill="#f07570" d="M3 14h12v2h-2v2h-2v-2H3Z"/>
+        </svg> Punhakleap
+      </a>
+      <button className="toggle" aria-expanded={open} aria-controls="links" aria-label="Toggle navigation" onClick={()=>setOpen(!open)}>{open?<FaTimes/>:<FaBars/>}</button>
+      <div id="links" className={open?'expanded':''}>
+        {Object.entries(links).map(([id,label])=><a key={id} href={'#'+id} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
       </div>
-
-      <div
-        className={`grid overflow-hidden transition-all duration-300 md:hidden ${
-          isMenuOpen ? 'grid-rows-[1fr] pt-4 opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
-      >
-        <div className="min-h-0">
-          <div className="rounded-2xl border border-white/10 bg-slate-950/90 p-2 shadow-xl shadow-slate-950/30">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                {link.label}
-                <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </nav>
-  );
+      <a className="gh" href="https://github.com/oeunpunhakleap"><FaGithub/> GitHub ↗</a>
+    </div>
+  </nav>;
 }
-
-export default Navbar;
