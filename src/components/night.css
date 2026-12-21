@@ -20,11 +20,11 @@ body {overflow-x:clip;background:var(--ink);color:#f8f8ff}
 }
 .night-nav .wrap {height:72px;justify-content:space-between}
 .brand {font:700 24px var(--pixel)}
-#links {gap:clamp(18px,2.6vw,40px);font-size:15px;color:#c2c8d9}
+#links {gap:clamp(18px,2.6vw,40px);font:600 18px var(--pixel);color:#c2c8d9}
 #links a {position:relative;padding:10px 0}
 #links a[aria-current]::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--coral)}
-.gh,.socials {font:600 14px monospace}
-.gh {border:1px solid #454e65;padding:9px 14px}
+.socials {font:600 14px monospace}
+.gh {font:600 17px var(--pixel);border:1px solid #454e65;padding:9px 14px}
 .night-nav a:hover,.socials a:hover,#links a[aria-current],h1 span,h2 span,.caption {color:var(--coral)}
 .toggle {display:none}
 #home {
