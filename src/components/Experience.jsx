@@ -5,6 +5,7 @@ import mochi from './mochi.png';
 import fighters from './fighters.png';
 import waste from './waste.png';
 import './projects.css';
+import './timeline.css';
 import jeatNasImage from '../assets/Jeat-Nas.jpg';
 
 // TIMELINE DATA
@@ -171,6 +172,21 @@ function ProjectCard({ project }) {
   );
 }
 
+// Pixel icons on a 16-by-16 grid, in timeline order.
+const star = 'M7 1h2v4h2v2h4v2h-4v2H9v4H7v-4H5V9H1V7h4V5h2Z';
+const milestones = [
+  // Graduation cap
+  'M7 2h2v1h3v1h2v1h2v2h-2v1h-2v1H9v1H7V9H4V8H2V7H0V5h2V4h2V3h3ZM3 9h1v1h3v1h2v-1h3V9h1v4h-2v1H5v-1H3ZM14 8h1v3h1v2h-2Z',
+  // Camera
+  'M5 2h6v2h4v1h1v8h-1v1H1v-1H0V5h1V4h4ZM6 6v1H5v4h1v1h4v-1h1V7h-1V6ZM7 8h2v2H7ZM13 6h2v1h-2Z',
+  // Heart
+  'M2 2h4v1h1v1h2V3h1V2h4v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3v-1H2V9H1V8H0V4h1V3h1ZM3 4h2v1H3v2H2V5h1Z',
+  // Chart
+  'M1 9h3v4H1ZM6 6h3v7H6ZM11 2h3v11h-3ZM0 14h16v1H0Z',
+  // Open book
+  'M0 2h5v1h2v1h2V3h2V2h5v11h-5v1H9v1H7v-1H5v-1H0ZM2 4v7h3v1h2V6H5V5H4V4ZM14 4h-2v1h-1v1H9v6h2v-1h3Z',
+];
+
 const Experience = () => {
   const [activeTab, setActiveTab] = useState('projects');
   useEffect(() => {
@@ -182,98 +198,29 @@ const Experience = () => {
   }, []);
 
   return (
-    <section 
-      id="experience" 
-      className="relative min-h-screen bg-[#051329] bg-grid-blueprint text-white px-6 md:px-12 py-32 flex flex-col items-center overflow-hidden"
-    >
-      {/* Corner Crosshair Accents (+ signs) */}
-      <div className="absolute top-8 left-8 text-cyan-500/40 font-mono text-xl pointer-events-none">+</div>
-      <div className="absolute top-8 right-8 text-cyan-500/40 font-mono text-xl pointer-events-none">+</div>
-      <div className="absolute bottom-8 left-8 text-cyan-500/40 font-mono text-xl pointer-events-none">+</div>
-      <div className="absolute bottom-8 right-8 text-cyan-500/40 font-mono text-xl pointer-events-none">+</div>
-
-      {/* ==================== 1. TIMELINE SECTION ==================== */}
-      <div className="w-full max-w-5xl mb-32 z-10">
-        
-        {/* Section Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/60 text-xs font-mono tracking-wider text-cyan-400 uppercase mb-6 backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
-            Timeline
-          </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Experience & Education
-          </h2>
-        </div>
-
-        {/* Timeline Line Wrapper */}
-        <div className="relative py-4">
-          {/* Central Spine Line */}
-          <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-linear-to-b from-cyan-400/10 via-cyan-400/60 to-cyan-400/10 md:left-1/2 md:-translate-x-1/2" />
-
-          {/* Timeline Cards */}
-          <div className="flex flex-col gap-8 md:gap-16">
-            {TIMELINE_DATA.map((item, index) => {
-              const isLeft = item.side === 'left';
-
-              return (
-                <div 
-                  key={index} 
-                  className={`relative flex w-full items-stretch md:items-center ${
-                    isLeft ? 'md:justify-start' : 'md:justify-end'
-                  }`}
-                >
-                  {/* Node Dot */}
-                  <div className="absolute left-5 top-8 z-20 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-[#051329] bg-cyan-400 shadow-md shadow-cyan-500/50 md:left-1/2 md:top-1/2 md:-translate-y-1/2" />
-                  <div
-                    className={`absolute left-5 top-10 hidden h-0.5 w-10 bg-cyan-400/40 md:top-1/2 md:block ${
-                      isLeft ? 'md:left-[calc(50%-2.5rem)]' : 'md:left-1/2'
-                    }`}
-                  />
-
-                  {/* Card Element */}
-                  <div 
-                    className={`w-full pl-14 md:w-[46%] md:pl-0 ${
-                      isLeft ? 'md:pr-12 md:text-right' : 'md:pl-12 text-left'
-                    }`}
-                  >
-                    <div className="flex h-full flex-col items-start rounded-2xl border border-slate-700/70 bg-slate-900/75 p-5 text-left shadow-xl shadow-slate-950/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-2xl md:p-7">
-                      
-                      {/* Year Badge */}
-                      <div className={`inline-block px-3 py-1 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 text-xs font-semibold mb-4 ${
-                        isLeft ? 'self-start md:self-end' : 'self-start'
-                      }`}>
-                        {item.year}
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="text-lg md:text-xl font-bold text-white mb-1 leading-snug">
-                        {item.title}
-                      </h3>
-
-                      {/* Subtitle / Organization */}
-                      <p className="text-xs md:text-sm font-medium text-orange-300 mb-4">
-                        {item.subtitle}
-                      </p>
-
-                      {/* Description */}
-                      <p className="text-slate-400 text-xs md:text-sm leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
+    <section id="experience" aria-labelledby="timeline-heading">
+      <div className="history">
+        <p className="caption">✦ &nbsp; Timeline &nbsp; ✦</p>
+        <h2 id="timeline-heading">Experience <span>&amp;</span> Education</h2>
+        <ol>
+          {TIMELINE_DATA.map((item, index) => (
+            <li key={item.year + item.subtitle}>
+              <div className="history-date">{item.year}</div>
+              <div className="history-node" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="26" height="26" shapeRendering="crispEdges">
+                  <path fill="currentColor" fillRule="evenodd" d={milestones[index] || star} />
+                </svg>
+              </div>
+              <article>
+                <h3>{item.title}</h3>
+                <p className="organization">{item.subtitle}</p>
+                <p>{item.description}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      {/* Divider */}
-      <div className="w-full max-w-5xl border-t border-slate-800/80 mb-32 z-10" />
-
-      {/* ==================== 2. PORTFOLIO SHOWCASE SECTION ==================== */}
       <div id="experience2" className="work">
         <p className="caption">✦ &nbsp; Portfolio &nbsp; ✦</p>
         <h2>My work<span>.</span></h2>
