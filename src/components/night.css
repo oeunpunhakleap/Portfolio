@@ -40,9 +40,9 @@ button {font-family:var(--display)}
   height:clamp(600px,50vw,890px);background:linear-gradient(#0a1020,#16223b 58%,#3a4e70 88%);
 }
 .landscape {position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,1130px);z-index:-2;
-  mask-image:linear-gradient(transparent 41%,black 55%),radial-gradient(ellipse 9% 26% at 84% 22%,black 42%,transparent 95%)}
+  mask-image:linear-gradient(transparent 0%,black 44%),radial-gradient(ellipse 10% 28% at 83% 24%,black 42%,transparent 95%)}
 .landscape,.astronaut {display:block;pointer-events:none}
-.landscape {aspect-ratio:2178/722}
+.landscape {aspect-ratio:3/1}
 .astronaut {width:100%;aspect-ratio:1}
 .stars {position:absolute;inset:0 0 35%;z-index:-1}
 .stars i {position:absolute;background:#dfefff;width:2px;height:2px;animation:blink 4s infinite}
@@ -71,7 +71,7 @@ button {font-family:var(--display)}
 #skills small {display:block;color:#a9b2c9;font:13px monospace;margin-top:4px}
 @media(max-width:960px){
   #skills ul {grid-template-columns:repeat(3,1fr)}
-  .landscape {left:0;transform:none;width:110%;min-width:920px;mask-image:linear-gradient(transparent 41%,black 55%)}
+  .landscape {left:0;transform:none;width:110%;min-width:920px;mask-image:linear-gradient(transparent 0%,black 44%)}
   #links {gap:15px}
   .gh {display:none}
 }
@@ -82,7 +82,7 @@ button {font-family:var(--display)}
   #home {height:560px}
   .intro {padding-top:55px}
   #home h1 {font-size:clamp(34px,11vw,56px);max-width:7.6em}
-  .landscape {width:760px;min-width:0;left:-54px}
+  .landscape {width:max(720px,120%);min-width:0;left:-48px}
   .actions {gap:12px}
   .actions a {font-size:14px;padding:11px 12px;gap:6px}
   .stars {bottom:25%}

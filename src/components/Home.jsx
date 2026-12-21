@@ -62,7 +62,7 @@ export default function Home() {
     <section id="home">
       <Artwork source={horizon} name="landscape"/>
       <div className="stars" aria-hidden="true">
-        {Array.from({length:105}, (_,i)=><i key={i} style={{left:(i*61.803)%100+'%',top:(i*i*1.735)%99+'%',animationDelay:-i*.41+'s'}}/>)}
+        {Array.from({length:19}, (_,i)=><i key={i} style={{left:(i*61.803)%100+'%',top:(i*i*1.735)%99+'%',animationDelay:-i*.41+'s'}}/>)}
       </div>
       <div className="intro">
         <p className="caption">✦ &nbsp; Hello, I’m &nbsp; ✦</p>
