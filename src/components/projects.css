@@ -8,7 +8,7 @@
   clip-path:inset(0 -100vmax -140px);
 }
 .work > .caption,.work > h2 {text-align:center}
-.work h2 {font:700 clamp(44px,4vw,64px)/1.1 var(--pixel);margin:12px 0 26px}
+.work h2 {font:400 clamp(30px,3.6vw,56px)/1.2 var(--display);margin:12px 0 26px}
 .work-switch,.project-card footer,.project-card footer a,.project-card header,.project-card ul {display:flex;align-items:center;gap:10px}
 .work-switch {justify-content:center;margin-bottom:40px}
 .work-switch button,.project-card footer a {
@@ -52,7 +52,7 @@
 .shot svg {position:absolute;right:9px;bottom:9px;background:#080810de;padding:7px;width:31px;height:31px;color:white}
 .no-shot {display:grid;place-items:center;font:700 46px var(--pixel);color:#99adc9}
 .project-card .details {padding:20px;display:flex;flex-direction:column;flex:1}
-.project-card h3 {font:700 clamp(23px,2vw,27px)/1.1 var(--pixel)}
+.project-card h3 {font:400 clamp(16px,1.5vw,21px)/1.4 var(--display)}
 .project-card p {font-size:15px;color:#c1cbe0;line-height:1.65;margin:12px 0 22px;flex:1}
 .project-card ul {flex-wrap:wrap;gap:6px}
 .project-card li {padding:5px 7px;background:#1d2942;font:12px monospace;color:#d7e4fc}
@@ -61,6 +61,7 @@
 .project-card dialog {position:fixed;margin:auto;max-width:94vw;max-height:94dvh;background:#101626;color:white;border:2px solid #50607a}
 .project-card dialog::backdrop {background:#040710e8}
 .project-card dialog img {max-height:77dvh;width:auto;max-width:90vw;object-fit:contain}
+.project-card dialog header {font:400 15px/1.4 var(--display)}
 .project-card dialog button {cursor:pointer;font-size:22px;padding:5px}
 @media(max-width:400px){
   .project-card .details {padding:14px}

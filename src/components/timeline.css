@@ -23,8 +23,7 @@
 }
 .history .caption,.history h2 {text-align:center}
 .history h2 {
-  font:700 clamp(37px,5vw,66px)/1.05 var(--pixel);
-  -webkit-text-stroke:.009em;
+  font:400 clamp(30px,4vw,56px)/1.25 var(--display);
   text-shadow:0 4px #354462;
   margin:18px auto 60px;
   text-wrap:balance;
@@ -82,7 +81,7 @@
   right:100%;
   top:36px;
 }
-.history h3 {font:700 clamp(22px,2vw,27px)/1.15 var(--pixel);overflow-wrap:anywhere}
+.history h3 {font:400 clamp(16px,1.6vw,22px)/1.4 var(--display);overflow-wrap:anywhere}
 .history .organization {font:600 17px/1.35 var(--pixel);color:var(--coral);margin:7px 0 14px}
 .history article p:last-child {font-size:15px;line-height:1.7;color:#c1cbe0}
 .history li:is(:first-child,:hover) .history-node {background:var(--coral);color:#230f19;border-color:#ffaba0;box-shadow:0 4px #a34248}
@@ -106,5 +105,5 @@
 }
 @media(max-width:400px){
   .history article {grid-column:1/-1}
-  .history h2 {font-size:33px}
+  .history h2 {font-size:27px}
 }
