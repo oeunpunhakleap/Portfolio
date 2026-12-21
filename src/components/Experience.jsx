@@ -1,4 +1,10 @@
-import React, { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { FiArrowUpRight, FiMaximize2, FiPlay, FiX } from 'react-icons/fi';
+import { FaGithub } from 'react-icons/fa';
+import mochi from './mochi.png';
+import fighters from './fighters.png';
+import waste from './waste.png';
+import './projects.css';
 import jeatNasImage from '../assets/Jeat-Nas.jpg';
 
 // TIMELINE DATA
@@ -48,9 +54,40 @@ const TIMELINE_DATA = [
 // PORTFOLIO DATA
 const PROJECTS_DATA = [
   {
-    title: 'Phnom Penh Weather predicter',
+    title: 'Mochi Nihongo',
+    category: 'Language learning',
+    description: 'Learn a Japanese word, hear it aloud, then build a sentence with it in a bite-sized picnic lesson.',
+    image: mochi,
+    alt: 'Strawberry flashcard with the kanji 苺 and four review intervals',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://oeunpunhakleap.github.io/Mochi-Nihongo-Showcase/',
+    githubUrl: 'https://github.com/oeunpunhakleap/Mochi-Nihongo-Showcase',
+  },
+  {
+    title: 'Fighting Game',
+    category: 'Arcade',
+    description: 'Choose from 17 fighters and 16 arenas. Practice combos in training mode or challenge a friend over LAN.',
+    image: fighters,
+    alt: 'Phoenix and Oni fighting on a rooftop at sunset in Python Fighters',
+    tags: ['Python', 'Pygame', 'LAN'],
+    githubUrl: 'https://github.com/lim01-ui/Fighting-Game',
+    guide: '#quick-start',
+  },
+  {
+    title: 'Waste Classification',
+    category: 'Computer vision',
+    description: 'Suggest a waste category from a photo and compare how well the model handles studio shots and cluttered backgrounds.',
+    image: waste,
+    alt: 'Waste Classifier upload screen with an empty photo input and suggested category panel',
+    tags: ['PyTorch', 'EfficientNet', 'Gradio'],
+    githubUrl: 'https://github.com/CHADZ40/Waste-Classification',
+    guide: '#results',
+  },
+  {
+    title: 'Phnom Penh Weather',
+    category: 'Machine learning',
     description:
-      'A ML training module to read past Cambodia weather data and try to predicet the incoming weather in the next 7days ahead',
+      'Use historical weather data from Cambodia to forecast the next seven days in Phnom Penh.',
     image: 'https://i.pinimg.com/1200x/bc/60/6d/bc606ddea1a6795e15a6b0d14e464b94.jpg',
     tags: ['Python', 'Numpy', 'Pandas', 'XGBoost', 'Scikit-learn'],
     liveUrl: null,
@@ -58,7 +95,8 @@ const PROJECTS_DATA = [
     isPrivateRepo: false,
   },
   {
-    title: 'Jeat Nas — Traditional Khmer Recipe Platform',
+    title: 'Jeat Nas',
+    category: 'Khmer recipes',
     description:
       'A web platform dedicated to showcasing traditional Khmer cuisine recipes, featuring interactive search, step-by-step guides, and location recommendations.',
     image: jeatNasImage,
@@ -68,7 +106,8 @@ const PROJECTS_DATA = [
     isPrivateRepo: false,
   },
   {
-    title: 'Cisco Packet Tracer Network Topology',
+    title: 'Cisco Packet Tracer',
+    category: 'Networking',
     description:
       'Custom enterprise network topology configuration incorporating DHCP servers, NAT translation, VLAN segmentation, and multi-router subnetting.',
     image: 'https://i.pinimg.com/1200x/5e/dd/e3/5edde3a87543e1ede048eda5c8706fe3.jpg',
@@ -93,12 +132,54 @@ const CERTIFICATES_DATA = [
   },
 ];
 
-const handleProjectImageError = (event) => {
-  event.currentTarget.closest('[data-project-image]')?.setAttribute('data-image-error', 'true');
-};
+function ProjectCard({ project }) {
+  const preview = useRef(null);
+  const [failed, setFailed] = useState(false);
+  const { title, image, alt, category, description, tags, liveUrl, githubUrl, guide } = project;
+
+  return (
+    <article className="project-card">
+      <header><i aria-hidden="true" />{category}</header>
+      {failed ? <div className="no-shot" aria-hidden="true">&lt;/&gt;</div> : (
+        <>
+          <button className="shot" aria-label={`Enlarge preview of ${title}`}
+            onClick={() => preview.current.showModal()}>
+            <img src={image} loading="lazy" alt={alt || title} onError={() => setFailed(true)} />
+            <FiMaximize2 aria-hidden="true" />
+          </button>
+          <dialog ref={preview} aria-label={title} onClick={e => {
+            if (e.target === preview.current) preview.current.close();
+          }}>
+            <header>{title}
+              <button aria-label="Close preview" onClick={() => preview.current.close()}><FiX /></button>
+            </header>
+            <img src={image} alt={alt || title} loading="lazy" />
+          </dialog>
+        </>
+      )}
+      <div className="details">
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <ul>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        <footer>
+          {liveUrl && <a className="play" href={liveUrl}><FiPlay />Live demo</a>}
+          {guide && <a href={githubUrl + guide}>{guide === '#results' ? 'Results' : 'Setup'} <FiArrowUpRight /></a>}
+          {githubUrl && <a href={githubUrl}><FaGithub />GitHub</a>}
+        </footer>
+      </div>
+    </article>
+  );
+}
 
 const Experience = () => {
   const [activeTab, setActiveTab] = useState('projects');
+  useEffect(() => {
+    const showProjects = (event) => {
+      if (event.target.closest('a[href="#experience2"]')) setActiveTab('projects');
+    };
+    document.addEventListener('click', showProjects);
+    return () => document.removeEventListener('click', showProjects);
+  }, []);
 
   return (
     <section 
@@ -193,146 +274,20 @@ const Experience = () => {
       <div className="w-full max-w-5xl border-t border-slate-800/80 mb-32 z-10" />
 
       {/* ==================== 2. PORTFOLIO SHOWCASE SECTION ==================== */}
-      <div id='experience2' className="w-full max-w-5xl flex flex-col items-center z-10">
-        
-        {/* Showcase Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/60 text-xs font-mono tracking-wider text-cyan-400 uppercase mb-6 backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            My Work
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Portfolio Showcase
-          </h2>
-          <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-            Explore selected projects and certificates from my learning journey.
-          </p>
+      <div id="experience2" className="work">
+        <p className="caption">✦ &nbsp; Portfolio &nbsp; ✦</p>
+        <h2>My work<span>.</span></h2>
+        <div className="work-switch" role="group" aria-label="Show portfolio section">
+          {['projects', 'certificates'].map(tab => (
+            <button key={tab} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}>
+              {tab}
+            </button>
+          ))}
         </div>
-
-        {/* Tab Switcher Pills */}
-        <div className="mb-16 grid w-full max-w-md grid-cols-2 gap-2 rounded-2xl border border-slate-700/70 bg-slate-950/70 p-2 shadow-2xl shadow-slate-950/30 backdrop-blur-md">
-          <button
-            onClick={() => setActiveTab('projects')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold transition-all duration-300 md:text-sm ${
-              activeTab === 'projects'
-                ? 'bg-orange-600 text-white shadow-lg shadow-orange-950/30'
-                : 'text-slate-400 hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
-            Projects
-          </button>
-
-          <button
-            onClick={() => setActiveTab('certificates')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold transition-all duration-300 md:text-sm ${
-              activeTab === 'certificates'
-                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-950/30'
-                : 'text-slate-400 hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-            </svg>
-            Certificates
-          </button>
-
-        </div>
-
-        {/* Tab Content */}
         <div className="w-full">
-          {/* PROJECTS */}
           {activeTab === 'projects' && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {PROJECTS_DATA.map((project, idx) => (
-                <div 
-                  key={idx} 
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-900/75 text-white shadow-xl shadow-slate-950/20 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-2xl"
-                >
-                  <div
-                    className="group/image relative flex h-44 items-center justify-center overflow-hidden border-b border-slate-700/70 bg-slate-950/70 data-[image-error=true]:border-dashed"
-                    data-project-image
-                  >
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        onError={handleProjectImageError}
-                        className="h-full w-full object-cover group-data-[image-error=true]/image:hidden"
-                      />
-                    ) : (
-                      null
-                    )}
-                    <div className="hidden h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-slate-700 bg-[#061a32] text-slate-400 group-data-[image-error=true]/image:flex empty:flex">
-                      <svg className="w-8 h-8 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                      </svg>
-                      <span className="text-xs font-mono text-slate-500">Preview coming soon</span>
-                    </div>
-                    <div className="absolute inset-0 bg-linear-to-t from-slate-950/50 to-transparent" />
-                  </div>
-
-                  <div className="p-6 flex flex-col grow justify-between">
-                    <div>
-                      <h3 className="text-base font-bold text-white mb-2 leading-snug">
-                        {project.title}
-                      </h3>
-                      <p className="text-slate-400 text-xs md:text-sm leading-relaxed mb-6">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {project.tags.map((tag, tIdx) => (
-                          <span key={tIdx} className="px-3 py-1 rounded-full border border-slate-700/80 bg-slate-950/70 text-slate-300 text-[11px] font-medium">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="flex flex-col gap-2">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-                          >
-                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                            Live Demo
-                          </a>
-                        )}
-
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full py-2.5 px-4 rounded-xl border border-slate-700/80 bg-slate-950/70 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-                          >
-                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                              <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                            </svg>
-                            GitHub
-                          </a>
-                        )}
-
-                        {project.isPrivateRepo && (
-                          <div className="w-full py-2.5 px-4 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-500 text-[11px] font-mono flex items-center justify-center gap-2 text-center">
-                            <svg className="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                            </svg>
-                            <span>Repo is private — public version coming soon</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+            <div className="project-grid">
+              {PROJECTS_DATA.map(project => <ProjectCard key={project.title} project={project} />)}
             </div>
           )}
 
