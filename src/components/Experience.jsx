@@ -6,6 +6,7 @@ import fighters from './fighters.png';
 import waste from './waste.png';
 import './projects.css';
 import './timeline.css';
+import './certificates.css';
 import jeatNasImage from '../assets/Jeat-Nas.jpg';
 
 // TIMELINE DATA
@@ -240,18 +241,25 @@ const Experience = () => {
 
           {/* CERTIFICATES */}
           {activeTab === 'certificates' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CERTIFICATES_DATA.map((cert, idx) => (
-                <div key={idx} className="flex flex-col justify-between rounded-2xl border border-slate-700/70 bg-slate-900/75 p-8 text-white shadow-xl shadow-slate-950/20 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50">
-                  <div>
-                    <span className="inline-block px-3 py-1 rounded-full border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 text-xs font-semibold mb-4">
-                      {cert.date}
-                    </span>
-                    <h3 className="text-xl font-bold text-white mb-2">{cert.title}</h3>
-                    <p className="text-orange-300 font-medium text-xs mb-4">{cert.issuer}</p>
-                    <p className="text-slate-400 text-sm leading-relaxed">{cert.description}</p>
-                  </div>
-                </div>
+            <div className="cert-grid">
+              {CERTIFICATES_DATA.map(cert => (
+                <article key={cert.title + cert.date} className="cert-card">
+                  <header>
+                    <span>{cert.date}</span>
+                    <svg aria-hidden="true" viewBox="0 0 40 32" shapeRendering="crispEdges">
+                      <path fill="currentColor" d={star} transform="translate(0 6) scale(.5)" />
+                      <path fill="currentColor" d={star} transform="translate(32 15) scale(.5)" />
+                      <path fill="var(--ribbon)" d="M14 16h6v10h-2v3h-3v-3h-4v-5h2v-3h1ZM20 16h6v2h1v3h2v5h-4v3h-3v-3h-2Z" />
+                      <path fill="var(--shade)" d="M15 3h10v2h3v3h2v10h-2v3h-3v2H15v-2h-3v-3h-2V8h2V5h3Z" />
+                      <path fill="currentColor" d="M15 2h10v2h3v3h2v9h-2v3h-3v2H15v-2h-3v-3h-2V7h2V4h3Z" />
+                      <path fill="var(--shade)" d="M16 5h8v2h2v2h1v5h-1v2h-2v2h-8v-2h-2v-2h-1V9h1V7h2Z" />
+                      <path fill="#fff8d9" d="M19 6h2v3h4v2h-1v1h-1v4h-2v-1h-2v1h-2v-4h-1v-1h-1V9h4Z" />
+                    </svg>
+                  </header>
+                  <h3>{cert.title}</h3>
+                  <p className="cert-issuer">{cert.issuer}</p>
+                  <p className="cert-description">{cert.description}</p>
+                </article>
               ))}
             </div>
           )}
